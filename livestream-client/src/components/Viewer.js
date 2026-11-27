@@ -55,31 +55,54 @@ export default function Viewer({ broadcasterId }) {
   useEffect(() => {
     if (!isViewing || !broadcasterId) return;
 
+    // const pc = new RTCPeerConnection({
+    //   iceServers: [
+    //     { urls: 'stun:stun.l.google.com:19302' },
+    //     { urls: 'stun:stun1.l.google.com:19302' },
+    //     {
+    //       urls: "turn:openrelay.metered.ca:80",
+    //       username: "openrelayproject",
+    //       credential: "openrelayproject",
+    //     },
+    //     {
+    //       urls: "turn:openrelay.metered.ca:443",
+    //       username: "openrelayproject",
+    //       credential: "openrelayproject",
+    //     },
+    //     {
+    //       urls: "turn:openrelay.metered.ca:443?transport=tcp",
+    //       username: "openrelayproject",
+    //       credential: "openrelayproject",
+    //     }
+    //   ],
+    // });
+
     const pc = new RTCPeerConnection({
       iceServers: [
         { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'stun:stun1.l.google.com:19302' },
         {
           urls: "stun:stun.relay.metered.ca:80",
         },
         {
           urls: "turn:global.relay.metered.ca:80",
-          username: "10ca3d30d1031f9136d5023e",
-          credential: "tfbrriYIaZi3Gi7n",
+          username: "f2dc9df68759ff9be8c1d3eb",
+          credential: "5wy6aB96quYnIWZ/",
         },
         {
           urls: "turn:global.relay.metered.ca:80?transport=tcp",
-          username: "10ca3d30d1031f9136d5023e",
-          credential: "tfbrriYIaZi3Gi7n",
+          username: "f2dc9df68759ff9be8c1d3eb",
+          credential: "5wy6aB96quYnIWZ/",
         },
         {
           urls: "turn:global.relay.metered.ca:443",
-          username: "10ca3d30d1031f9136d5023e",
-          credential: "tfbrriYIaZi3Gi7n",
+          username: "f2dc9df68759ff9be8c1d3eb",
+          credential: "5wy6aB96quYnIWZ/",
         },
         {
           urls: "turns:global.relay.metered.ca:443?transport=tcp",
-          username: "10ca3d30d1031f9136d5023e",
-          credential: "tfbrriYIaZi3Gi7n",
+          username: "f2dc9df68759ff9be8c1d3eb",
+          credential: "5wy6aB96quYnIWZ/",
         },
       ],
     });
