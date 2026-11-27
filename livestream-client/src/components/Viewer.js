@@ -6,7 +6,7 @@ export default function Viewer({ broadcasterId }) {
   const screenVideo = useRef(null);
   const cameraVideo = useRef(null);
   const audioRef = useRef(null);
-  
+
   const [videoRatio, setVideoRatio] = useState('16/9');
 
   // Thêm state để nhận diện kích thước màn hình (Mobile vs PC)
@@ -58,6 +58,29 @@ export default function Viewer({ broadcasterId }) {
     const pc = new RTCPeerConnection({
       iceServers: [
         { urls: 'stun:stun.l.google.com:19302' },
+        {
+          urls: "stun:stun.relay.metered.ca:80",
+        },
+        {
+          urls: "turn:global.relay.metered.ca:80",
+          username: "10ca3d30d1031f9136d5023e",
+          credential: "tfbrriYIaZi3Gi7n",
+        },
+        {
+          urls: "turn:global.relay.metered.ca:80?transport=tcp",
+          username: "10ca3d30d1031f9136d5023e",
+          credential: "tfbrriYIaZi3Gi7n",
+        },
+        {
+          urls: "turn:global.relay.metered.ca:443",
+          username: "10ca3d30d1031f9136d5023e",
+          credential: "tfbrriYIaZi3Gi7n",
+        },
+        {
+          urls: "turns:global.relay.metered.ca:443?transport=tcp",
+          username: "10ca3d30d1031f9136d5023e",
+          credential: "tfbrriYIaZi3Gi7n",
+        },
       ],
     });
 
@@ -200,12 +223,12 @@ export default function Viewer({ broadcasterId }) {
             flexDirection: 'column',
             gap: shouldStack ? 10 : 0, // Cách nhau 10px khi ở mobile xếp dọc
           }}>
-            
+
             {/* 1. KHUNG CHỨA SCREEN VIDEO */}
             <div style={{
               position: 'relative',
               width: '100%',
-              aspectRatio: videoRatio, 
+              aspectRatio: videoRatio,
               maxHeight: shouldStack ? 'none' : '85vh',
               background: '#000',
               borderRadius: 8,
@@ -241,29 +264,29 @@ export default function Viewer({ broadcasterId }) {
               display: hasCameraStream ? 'block' : 'none',
               ...(shouldStack
                 ? {
-                    // CSS CHO MOBILE (XẾP DỌC PHÍA DƯỚI)
-                    position: 'relative',
-                    width: '100%',
-                    aspectRatio: '16/9',
-                    background: '#000',
-                    borderRadius: 8,
-                    overflow: 'hidden',
-                    border: '1px solid #333'
-                  }
+                  // CSS CHO MOBILE (XẾP DỌC PHÍA DƯỚI)
+                  position: 'relative',
+                  width: '100%',
+                  aspectRatio: '16/9',
+                  background: '#000',
+                  borderRadius: 8,
+                  overflow: 'hidden',
+                  border: '1px solid #333'
+                }
                 : {
-                    // CSS CHO PC (ĐÈ GÓC DƯỚI BÊN PHẢI)
-                    position: 'absolute',
-                    bottom: 20,
-                    right: 20,
-                    width: 200,
-                    height: 150,
-                    borderRadius: 8,
-                    border: '2px solid white',
-                    overflow: 'hidden',
-                    background: '#000',
-                    zIndex: 20,
-                    boxShadow: '0 4px 10px rgba(0,0,0,0.5)',
-                  })
+                  // CSS CHO PC (ĐÈ GÓC DƯỚI BÊN PHẢI)
+                  position: 'absolute',
+                  bottom: 20,
+                  right: 20,
+                  width: 200,
+                  height: 150,
+                  borderRadius: 8,
+                  border: '2px solid white',
+                  overflow: 'hidden',
+                  background: '#000',
+                  zIndex: 20,
+                  boxShadow: '0 4px 10px rgba(0,0,0,0.5)',
+                })
             }}>
               <video
                 ref={cameraVideo}

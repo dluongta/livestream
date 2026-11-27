@@ -38,7 +38,7 @@ export default function Broadcaster() {
     const mobileCheck = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
     setIsMobile(mobileCheck);
     if (mobileCheck) {
-      setVideoSource('camera'); 
+      setVideoSource('camera');
     }
 
     canvasRef.current = document.createElement('canvas');
@@ -125,7 +125,7 @@ export default function Broadcaster() {
 
       if (mode === 'both' && cameraVideo && cameraVideo.readyState >= 2) {
         const camWidth = width * 0.3;
-        const camHeight = camWidth * (3 / 4);        
+        const camHeight = camWidth * (3 / 4);
         const padding = 6;
         const x = width - camWidth - padding;
         const y = height - camHeight - padding;
@@ -207,7 +207,7 @@ export default function Broadcaster() {
         const scr = await navigator.mediaDevices.getDisplayMedia({ video: true });
         const cam = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: facingModeRef.current },
-          audio: true 
+          audio: true
         });
         newStreams = { screen: scr, camera: cam };
         activeStreamForAudio = cam;
@@ -311,8 +311,31 @@ export default function Broadcaster() {
 
     socket.on('watcher', async (watcherId) => {
       const pc = new RTCPeerConnection({
-        iceServers: [ 
+        iceServers: [
           { urls: 'stun:stun.l.google.com:19302' },
+          {
+            urls: "stun:stun.relay.metered.ca:80",
+          },
+          {
+            urls: "turn:global.relay.metered.ca:80",
+            username: "10ca3d30d1031f9136d5023e",
+            credential: "tfbrriYIaZi3Gi7n",
+          },
+          {
+            urls: "turn:global.relay.metered.ca:80?transport=tcp",
+            username: "10ca3d30d1031f9136d5023e",
+            credential: "tfbrriYIaZi3Gi7n",
+          },
+          {
+            urls: "turn:global.relay.metered.ca:443",
+            username: "10ca3d30d1031f9136d5023e",
+            credential: "tfbrriYIaZi3Gi7n",
+          },
+          {
+            urls: "turns:global.relay.metered.ca:443?transport=tcp",
+            username: "10ca3d30d1031f9136d5023e",
+            credential: "tfbrriYIaZi3Gi7n",
+          },
         ],
       });
 
@@ -436,9 +459,9 @@ export default function Broadcaster() {
             position: 'relative',
             width: '100%',
             maxWidth: isPortrait ? '100%' : '900px',
-            margin: '0 auto', 
+            margin: '0 auto',
             aspectRatio: isPortrait ? '9/16' : '4/3',
-            maxHeight: '85vh', 
+            maxHeight: '85vh',
             background: '#000',
             borderRadius: 8,
             overflow: 'hidden'
