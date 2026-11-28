@@ -86,23 +86,23 @@ export default function Viewer({ broadcasterId }) {
         },
         {
           urls: "turn:global.relay.metered.ca:80",
-          username: "f2dc9df68759ff9be8c1d3eb",
-          credential: "5wy6aB96quYnIWZ/",
+          username: "e93eb23b62e0f59cb6158924",
+          credential: "j9sKQjK4+dA6CI+7",
         },
         {
           urls: "turn:global.relay.metered.ca:80?transport=tcp",
-          username: "f2dc9df68759ff9be8c1d3eb",
-          credential: "5wy6aB96quYnIWZ/",
+          username: "e93eb23b62e0f59cb6158924",
+          credential: "j9sKQjK4+dA6CI+7",
         },
         {
           urls: "turn:global.relay.metered.ca:443",
-          username: "f2dc9df68759ff9be8c1d3eb",
-          credential: "5wy6aB96quYnIWZ/",
+          username: "e93eb23b62e0f59cb6158924",
+          credential: "j9sKQjK4+dA6CI+7",
         },
         {
           urls: "turns:global.relay.metered.ca:443?transport=tcp",
-          username: "f2dc9df68759ff9be8c1d3eb",
-          credential: "5wy6aB96quYnIWZ/",
+          username: "e93eb23b62e0f59cb6158924",
+          credential: "j9sKQjK4+dA6CI+7",
         },
       ],
     });
