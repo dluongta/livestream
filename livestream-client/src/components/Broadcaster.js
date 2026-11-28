@@ -457,7 +457,7 @@ export default function Broadcaster() {
               <h3 style={{ color: '#10b981', marginBottom: 15 }}>✨ Livestream của bạn đã được lưu hoàn chỉnh!</h3>
               <video src={recordedVideoUrl} controls style={{ width: '100%', borderRadius: 8, backgroundColor: '#000', marginBottom: 15 }} />
               <a href={recordedVideoUrl} download={`Livestream_${streamName || 'Record'}.webm`} style={{ display: 'block', textAlign: 'center', backgroundColor: '#10b981', color: 'white', padding: '10px', borderRadius: 4, textDecoration: 'none', fontWeight: 'bold' }}>
-                ⬇️ Tải Video Về Máy (.webm)
+                Tải Video Về Máy (.webm)
               </a>
             </div>
           )}
