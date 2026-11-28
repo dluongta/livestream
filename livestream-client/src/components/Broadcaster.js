@@ -331,6 +331,7 @@ export default function Broadcaster() {
       //     }
       //   ],
       // });
+      
       const pc = new RTCPeerConnection({
         iceServers: [
           { urls: 'stun:stun.l.google.com:19302' },
@@ -360,7 +361,6 @@ export default function Broadcaster() {
           },
         ],
       });
-
 
       peerConnections.current[watcherId] = pc;
 
